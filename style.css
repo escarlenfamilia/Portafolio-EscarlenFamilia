@@ -1,0 +1,204 @@
+/* ================================================================= */
+/* 1. Variables CSS (Light/Dark Mode Coherente) */
+/* ================================================================= */
+:root {
+    /* Colores Base */
+    --primary-color: #007bff; /* Azul de Bootstrap */
+    --secondary-color: #6c757d;
+
+    /* Colores Light Mode */
+    --bg-light: #f8f9fa; /* Gris muy claro */
+    --text-light: #212529; /* Gris muy oscuro */
+
+    /* Colores Dark Mode */
+    --bg-dark: #343a40; /* Gris oscuro para fondo principal */
+    --text-dark: #f8f9fa; /* Gris muy claro para texto principal */
+
+    /* Colores Hero Animation */
+    --bg-hero-color-1: #eede52;
+    --bg-hero-color-2: #e43ce7;
+    --bg-hero-color-3: #23a6d5;
+    --bg-hero-color-4: #23d532;
+
+    /* Transición suave para dark mode */
+    --transition-speed: 0.3s;
+}
+
+/* Aplicación de colores base al body (Light Mode por defecto) */
+body {
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* ================================================================= */
+/* 2. Dark Mode Overrides (Especificación Precisa) */
+/* ================================================================= */
+
+body.dark {
+    /* Override de variables de fondo/texto */
+    --bg-light: #343a40; /* Fondo principal en Dark Mode */
+    --text-light: #f8f9fa; /* Texto principal en Dark Mode */
+
+    /* Aplicación de override */
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+/* Overrides de clases de Bootstrap para la coherencia visual */
+body.dark .bg-light {
+    background: var(--bg-dark) !important; /* Asegura el fondo oscuro en secciones bg-light */
+}
+
+body.dark .text-dark {
+    color: var(--text-light) !important; /* Asegura el texto claro sobre fondo oscuro */
+}
+
+/* Override para tarjetas (card) */
+body.dark .card {
+    background: var(--bg-dark); /* Fondo de tarjeta oscuro */
+    color: var(--text-dark); /* Texto de tarjeta claro */
+    border-color: var(--primary-color) !important; /* Borde visible */
+}
+
+/* Override para la barra de navegación (navbar) */
+body.dark .navbar {
+    background: var(--bg-dark) !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5); /* Sombra para visibilidad */
+}
+
+body.dark .navbar-brand,
+body.dark .nav-link {
+    color: var(--text-dark) !important; /* Texto del navbar claro */
+}
+
+/* Override para iconos (fa) - Coherencia visual */
+body.dark i {
+    color: var(--text-dark); /* Color de iconos general */
+}
+
+/* Excepción para iconos con clases de color Bootstrap */
+body.dark .text-primary,
+body.dark .text-info,
+body.dark .text-danger {
+    /* Mantener colores de acento visibles */
+    filter: brightness(1.2); /* Aclarar un poco si es necesario */
+}
+
+/* Borde de foco accesible en dark mode */
+body.dark :focus {
+    outline-color: var(--primary-color);
+}
+
+
+/* ================================================================= */
+/* 3. Navbar y Layout */
+/* ================================================================= */
+
+.navbar {
+    transition: background-color var(--transition-speed), box-shadow var(--transition-speed);
+    background-color: var(--bg-light);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.nav-link {
+    font-weight: 500;
+}
+
+/* Botón Dark Mode */
+#darkModeToggle {
+    border-color: var(--text-light);
+    color: var(--text-light);
+}
+body.dark #darkModeToggle {
+    border-color: var(--text-dark);
+    color: var(--text-dark);
+}
+
+/* Smooth Scroll Behaviour */
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* ================================================================= */
+/* 4. Homepage (Hero) */
+/* ================================================================= */
+
+#home {
+    /* Estilos de gradiente animado manejados en el HTML con <style> y variables CSS */
+    color: var(--text-dark); /* Asegura texto claro sobre el gradiente oscuro/brillante */
+}
+
+
+/* ================================================================= */
+/* 5. Proyectos (Cards) */
+/* ================================================================= */
+
+.project-card {
+    border: 2px solid var(--primary-color) !important;
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+    animation: none; /* Se activa en JS o al hacer hover si se prefiere */
+}
+
+.project-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Animación de latido (heartbeat) para proyectos */
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+.project-card {
+    animation: heartbeat 3s infinite;
+}
+
+.project-card img {
+    height: 200px; /* Altura fija para uniformidad */
+    object-fit: cover;
+}
+
+/* ================================================================= */
+/* 6. Experiencia (Cards) */
+/* ================================================================= */
+.experience-card {
+    transition: transform 0.2s;
+    border: 1px solid var(--primary-color) !important; /* Ajuste para el borde de Bootstrap */
+}
+.experience-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ================================================================= */
+/* 7. Optimización Responsive (Media Query) */
+/* ================================================================= */
+
+@media (max-width: 768px) {
+    /* Reducir tamaño de fuente en dispositivos pequeños */
+    h1 {
+        font-size: 2.5rem !important;
+    }
+    h2 {
+        font-size: 2rem !important;
+    }
+    .lead {
+        font-size: 1rem !important;
+    }
+
+    /* Asegurar que el hero no ocupe 100vh para permitir el scroll inmediato */
+    #home {
+        min-height: 80vh;
+        padding-top: 80px; /* Espacio para el navbar fijo */
+    }
+
+    /* Ajuste de iconos de redes sociales */
+    .fa-2x {
+        font-size: 1.5em !important;
+        margin: 0 8px !important;
+    }
+}
